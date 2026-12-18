@@ -1,0 +1,26 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.cutcap.studio'
+    compileSdk 36
+    buildToolsVersion "36.0.0"
+    defaultConfig {
+        applicationId 'com.shazeditor.mobile'
+        minSdk 29
+        targetSdk 36
+        versionCode 3
+        versionName '0.2.1'
+        manifestPlaceholders = [adMobAppId: providers.gradleProperty('cutcapAdMobAppId').getOrElse('ca-app-pub-3940256099942544~3347511713')]
+        buildConfigField 'String', 'BANNER_ID', '"' + providers.gradleProperty('cutcapBannerId').getOrElse('ca-app-pub-3940256099942544/6300978111') + '"'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildTypes { release { minifyEnabled false } }
+}
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.8.0'
+    implementation 'androidx.media3:media3-ui:1.8.0'
+    implementation 'androidx.media3:media3-transformer:1.8.0'
+    implementation 'androidx.media3:media3-effect:1.8.0'
+    implementation 'com.google.android.gms:play-services-ads:24.4.0'
+    implementation 'com.google.android.ump:user-messaging-platform:3.2.0'
+}
